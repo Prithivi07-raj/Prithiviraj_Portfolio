@@ -1,0 +1,354 @@
+
+/* =========================================
+   NEON PORTFOLIO
+   ANIMATION SYSTEM
+   PRITHIVI RAJ
+========================================= */
+
+
+/* =========================================
+   01. ANIMATION VARIABLES
+========================================= */
+
+:root {
+    --animation-speed: 0.8s;
+    --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================
+   02. HERO ENTRANCE ANIMATIONS
+========================================= */
+
+.hero-content > * {
+    opacity: 0;
+    animation: heroReveal var(--animation-speed) var(--animation-easing) forwards;
+}
+
+.hero-content > *:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.hero-content > *:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.hero-content > *:nth-child(3) {
+    animation-delay: 0.35s;
+}
+
+.hero-content > *:nth-child(4) {
+    animation-delay: 0.5s;
+}
+
+.hero-content > *:nth-child(5) {
+    animation-delay: 0.65s;
+}
+
+.hero-content > *:nth-child(6) {
+    animation-delay: 0.8s;
+}
+
+.hero-content > *:nth-child(7) {
+    animation-delay: 0.95s;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   03. HERO VISUAL ENTRANCE
+========================================= */
+
+.hero-visual {
+    opacity: 0;
+    animation: visualReveal 1.4s var(--animation-easing) 0.4s forwards;
+}
+
+@keyframes visualReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   04. ORBITAL SYSTEM
+========================================= */
+
+.orbit-one {
+    animation: orbitGlow 5s ease-in-out infinite alternate;
+}
+
+.orbit-two {
+    animation: orbitGlow 7s ease-in-out infinite alternate-reverse;
+}
+
+.orbit-three {
+    animation: orbitGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes orbitGlow {
+    from {
+        border-color: rgba(168, 85, 247, 0.22);
+    }
+
+    to {
+        border-color: rgba(66, 217, 255, 0.65);
+    }
+}
+
+
+/* =========================================
+   05. ORBITAL CORE
+========================================= */
+
+.orbital-core {
+    animation: coreFloat 5s ease-in-out infinite;
+}
+
+@keyframes coreFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow:
+            0 0 35px rgba(168, 85, 247, 0.55),
+            0 0 100px rgba(57, 135, 255, 0.2);
+    }
+
+    50% {
+        transform: translateY(-12px);
+        box-shadow:
+            0 0 50px rgba(168, 85, 247, 0.75),
+            0 0 120px rgba(57, 135, 255, 0.35);
+    }
+}
+
+
+/* =========================================
+   06. FLOATING TECHNOLOGY LABELS
+========================================= */
+
+.floating-tech {
+    animation: labelFloat 5s ease-in-out infinite;
+}
+
+.tech-one {
+    animation-delay: 0s;
+}
+
+.tech-two {
+    animation-delay: 1.2s;
+}
+
+.tech-three {
+    animation-delay: 2.2s;
+}
+
+@keyframes labelFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+
+/* =========================================
+   07. AMBIENT BACKGROUND
+========================================= */
+
+.ambient-glow {
+    animation: ambientPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambientPulse {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   08. TERMINAL CURSOR
+========================================= */
+
+.typing-cursor {
+    display: inline-block;
+    animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+    to {
+        visibility: hidden;
+    }
+}
+
+
+/* =========================================
+   09. BUTTON INTERACTIONS
+========================================= */
+
+.btn,
+.nav-cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn::before,
+.nav-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.17) 50%,
+        transparent 80%
+    );
+
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+}
+
+.btn:hover::before,
+.nav-cta:hover::before {
+    transform: translateX(120%);
+}
+
+
+/* =========================================
+   10. CARD INTERACTIONS
+========================================= */
+
+.about-main-card,
+.about-info-card {
+    transition:
+        transform 0.4s var(--animation-easing),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.about-main-card:hover,
+.about-info-card:hover {
+    border-color: rgba(168, 85, 247, 0.55);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(168, 85, 247, 0.08);
+}
+
+
+/* =========================================
+   11. NAVIGATION INTERACTIONS
+========================================= */
+
+.nav-links a {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-links a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   12. SECTION REVEAL PREPARATION
+========================================= */
+
+/*
+   Add the class "reveal" to elements
+   that should animate when they enter view.
+
+   JavaScript will activate this later.
+*/
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.8s var(--animation-easing),
+        transform 0.8s var(--animation-easing);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   13. SCROLL INDICATOR
+========================================= */
+
+.hero-footer span:nth-child(2) {
+    animation: scrollHint 2s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+    0%, 100% {
+        opacity: 0.55;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(4px);
+    }
+}
+
+
+/* =========================================
+   14. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-content > *,
+    .hero-visual {
+        opacity: 1;
+        transform: none;
+    }
+
+}
