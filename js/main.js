@@ -10,7 +10,7 @@ import { initNavigation } from "./modules/navigation.js";
 import { initScrollAnimations } from "./modules/animations.js";
 import { initInteractions } from "./modules/interactions.js";
 import { initProjects } from "./modules/project.js";
-import { initCyberLab } from "./modules/cyberlab.js";
+import { initCyberLab } from "./modules/cyberLab.js";
 import { initCertificates } from "./modules/certificates.js";
 import { initExperienceTimeline } from "./modules/experience.js";
 
