@@ -2355,101 +2355,103 @@ html {
     }
 }
 
+
 /* =========================================
-   SKILLS — FULL VIEWPORT LAYOUT
+   SKILL MATRIX — RESPONSIVE
 ========================================= */
 
-@media (min-width: 901px) {
-
+/* DESKTOP / LAPTOP */
+@media (min-width: 1201px) {
     #skills {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        padding: 32px 0 !important;
-        overflow: hidden !important;
+        min-height: 100svh;
+        height: auto;
+        box-sizing: border-box;
+        padding: 105px 0 35px;
+        overflow: visible;
+    }
+}
 
-        display: flex;
-        align-items: center;
+/* SMALL DESKTOP / TABLET */
+@media (min-width: 901px) and (max-width: 1200px) {
+    #skills {
+        min-height: 100svh;
+        height: auto;
+        padding: 105px 0 45px;
     }
 
-    /* CENTERED CONTENT WIDTH */
-    #skills .skills-command-container {
-        width: min(90%, 1400px) !important;
-        max-width: 1400px;
-        margin-inline: auto !important;
-    }
-
-    /* HEADING */
-    #skills .section-heading {
-        margin-bottom: 12px;
-    }
-
-    #skills .section-title {
-        margin-bottom: 4px;
-    }
-
-    #skills .section-description {
-        margin-top: 5px;
-    }
-
-    /* CONSOLE HEADER */
-    #skills .skills-console-header {
-        margin: 18px 0 16px;
-        padding: 10px 16px;
-    }
-
-    /* GRID */
-    #skills .skills-command-grid {
+    .skill-matrix-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .matrix-card {
+        min-height: 250px;
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    #skills {
+        height: auto;
+        min-height: 0;
+        padding: 110px 0 55px;
+    }
+
+    .skill-matrix-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .skill-heading-side {
+        max-width: 500px;
+    }
+
+    .skill-matrix-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #skills {
+        padding: 100px 0 45px;
+    }
+
+    .skill-matrix-container {
+        width: 90%;
+    }
+
+    .skill-matrix-heading {
+        margin-bottom: 25px;
+    }
+
+    .skill-matrix-topline {
+        font-size: 0.58rem;
+        padding: 11px;
+    }
+
+    .skill-matrix-grid {
+        grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    /* CARDS */
-    #skills .command-panel {
+    .matrix-card {
+        padding: 20px 17px 15px;
+    }
+
+    .matrix-card-top {
+        margin-bottom: 18px;
+    }
+
+    .matrix-card > p {
         min-height: 0;
-        padding: 16px 20px;
     }
 
-    #skills .command-panel-top {
-        margin-bottom: 10px;
-    }
-
-    #skills .command-symbol {
-        width: 34px;
-        height: 34px;
-    }
-
-    #skills .command-panel-heading {
-        margin-bottom: 7px;
-    }
-
-    #skills .command-description {
-        margin-top: 7px;
-        line-height: 1.45;
-    }
-
-    #skills .command-divider {
-        margin: 12px 0;
-    }
-
-    #skills .command-skill-list {
-        gap: 7px;
-    }
-
-    #skills .command-skill-list span {
-        padding: 6px 9px;
-    }
-
-    #skills .command-panel-footer {
-        margin-top: 12px;
-        padding-top: 9px;
-    }
-
-    /* BOTTOM STATUS */
-    #skills .skills-console-footer {
-        margin-top: 8px;
-        padding: 7px 4px;
+    .skill-matrix-bottom {
+        font-size: 0.55rem;
     }
 }
+
 
 /* =========================================
    HERO — ENLARGED PROFILE ORBITAL CORE
